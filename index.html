@@ -1,0 +1,217 @@
+<!doctype html><html lang="en"><head>  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">  <meta name="theme-color" content="#08090b"><meta name="description" content="Solo Ventures car rentals. Book. Drive. Explore.">  <title>Solo Ventures — Book. Drive. Explore.</title>  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">  <style>    :root{--bg:#08090b;--panel:#101114;--white:#f5f5f2;--muted:#909196;--line:#ffffff20;--blue:#b6c7d7;--sans:'DM Sans',Arial,sans-serif;--display:'Manrope','Arial Narrow',sans-serif}    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--white);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.nav{position:fixed;inset:0 0 auto;z-index:20;height:76px;padding:0 6.1vw;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid transparent;transition:.3s}.nav.scrolled{background:#090a0cee;backdrop-filter:blur(16px);border-color:#ffffff12}.brand{font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:.2em}.brand span{color:#aebfce}.brand-logo{display:block;width:164px;max-height:56px;object-fit:contain}.navlinks{display:flex;gap:38px;align-items:center}.navlinks a,.profile-button{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:#dedee0;transition:color .2s}.navlinks a:hover,.profile-button:hover{color:#f08b2b}.navright{justify-self:end;position:relative}.profile-button{border:0;background:none;cursor:pointer;display:flex;align-items:center;gap:10px}.avatar{border:1px solid #ffffff55;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:12px}.profile-menu{position:absolute;right:0;top:46px;width:170px;padding:8px;background:#141519;border:1px solid var(--line);display:none}.profile-menu.open{display:grid}.profile-menu a{padding:11px;font-size:12px;color:#ddd}.menu-toggle{display:none;background:none;border:1px solid var(--line);padding:9px 11px}.hero{height:min(850px,100svh);min-height:680px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse 68% 43% at 50% 0%,rgba(166,86,29,.20) 0%,rgba(99,53,20,.09) 48%,transparent 100%),radial-gradient(ellipse at 50% 68%,#242a30 0,#111317 36%,#090a0c 72%)}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05060835 0%,transparent 30%,#06070908 65%,#08090b 100%);pointer-events:none}.hero-copy{position:absolute;z-index:1;top:27%;left:0;right:0;text-align:center;animation:rise .9s both}.eyebrow{font-size:10px;letter-spacing:.32em;color:#c5c7ca;text-transform:uppercase}.hero h1{font:800 clamp(56px,10.4vw,150px)/.83 var(--display);letter-spacing:-.085em;margin:26px 0 0;text-transform:uppercase}.hero h1 span{display:block}.hero h1 .hero-accent{display:inline;color:#f08b2b;font-weight:inherit}.hero h1 span+span{margin-top:10px}.hero-kicker{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#aaa;margin-top:24px}.car-stage{position:absolute;z-index:2;width:min(75vw,1000px);height:340px;left:50%;top:51%;transform:translate(-50%,-17%);display:grid;place-items:center;transition:opacity .35s}.car-stage:after{content:"";position:absolute;bottom:32px;width:80%;height:1px;background:linear-gradient(90deg,transparent,#ffffff64,transparent);box-shadow:0 10px 42px 8px #ffffff10}.hero-car{width:100%;height:100%;filter:drop-shadow(0 30px 32px #000b);overflow:visible;transition:opacity .3s}.car-stage video,.car-stage .hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s;z-index:1}.car-stage .hero-poster[hidden]{display:none}.car-stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s;z-index:2}.car-stage canvas[hidden]{display:none}.car-body{transition:fill .4s}.video-state{position:absolute;z-index:4;bottom:111px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#d4d5d6;background:#08090ba8;padding:9px 13px;border:1px solid #ffffff22;backdrop-filter:blur(8px)}.video-state:before{content:"";display:inline-block;width:5px;height:5px;background:#f08b2b;border-radius:50%;margin:0 9px 1px 0}.selectors{position:absolute;z-index:5;bottom:47px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center}.car-select{background:#0b0c0e88;border:1px solid #ffffff35;padding:13px 22px;min-width:148px;font-size:9px;letter-spacing:.14em;cursor:pointer;transition:.25s}.car-select:hover,.car-select.active{border-color:#f08b2b;background:#f08b2b;color:#17100a}.scroll-cue{position:absolute;right:6vw;bottom:49px;font-size:8px;letter-spacing:.2em;color:#95969a;text-transform:uppercase;writing-mode:vertical-rl}.section{padding:120px 8vw}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:44px}.overline{font-size:9px;letter-spacing:.25em;color:#d78942;text-transform:uppercase}.section h2{font:600 clamp(34px,5vw,62px)/1.1 var(--display);letter-spacing:-.06em;margin:14px 0 0}.section-intro{font-size:13px;color:var(--muted);max-width:360px;line-height:1.8}.categories{background:#0c0d0f}.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.category{height:290px;position:relative;overflow:hidden;background:linear-gradient(145deg,#272d33,#131518 70%);display:flex;align-items:end;padding:22px;transition:transform .3s}.category:hover{transform:translateY(-5px)}.category:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 54% 55%,#69778245,transparent 62%),linear-gradient(0deg,#07080a,transparent 55%)}.category-art{position:absolute;inset:35px 8px 55px;opacity:.82}.category-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62;filter:saturate(.72)}.category h3{position:relative;margin:0;font:600 17px var(--display)}.category small{display:block;color:#a3a4a8;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-top:7px}.video-grid,.image-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.media-card{position:relative;cursor:pointer;overflow:hidden;background:linear-gradient(145deg,#293039,#101114);aspect-ratio:1.58}.media-card .card-art{position:absolute;inset:10% 3% 12%;width:94%;height:78%;transition:transform .5s;filter:drop-shadow(0 15px 17px #0009)}.gallery-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.image-card:hover .gallery-photo{transform:scale(1.04)}.media-card:hover .card-art{transform:scale(1.05)}.media-card:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#07080ad9)}.media-meta{position:absolute;z-index:2;bottom:19px;left:20px;right:20px;display:flex;align-items:center;justify-content:space-between}.media-meta b{font:600 14px var(--display);letter-spacing:.02em}.play{width:35px;height:35px;border:1px solid #ffffff77;border-radius:50%;display:grid;place-items:center;font-size:11px}.gallery{background:#0c0d0f}.image-grid{grid-template-columns:repeat(4,1fr)}.image-card{aspect-ratio:.88}.image-card:nth-child(2),.image-card:nth-child(4){margin-top:38px}.image-card .media-meta{align-items:end}.image-card .media-meta b{font-size:12px}.reviews{background:#08090b}.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.review{padding:27px;border:1px solid var(--line);background:#0e0f11}.stars{letter-spacing:.19em;color:#ef9b48;font-size:11px}.review blockquote{margin:22px 0 25px;color:#d4d4d5;font:400 15px/1.75 var(--display)}.review cite{font-style:normal;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#929399}.footer{padding:32px 8vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#8b8c90;font-size:10px;letter-spacing:.1em}.footer .brand{color:#f5f5f2}.modal{position:fixed;inset:0;z-index:50;background:#000d;display:none;place-items:center;padding:20px}.modal.open{display:grid}.modal-box{max-width:540px;width:100%;background:#111216;border:1px solid var(--line);padding:34px;position:relative}.modal-box h3{font:600 25px var(--display);margin:0 0 12px}.modal-box p{color:#aaa;font-size:13px;line-height:1.7}.close{position:absolute;right:15px;top:13px;background:none;border:0;font-size:23px;cursor:pointer}.modal-box img{width:100%;display:block;margin:20px 0}.modal-box img[hidden]{display:none}.modal-action{border:1px solid #ffffff55;background:none;padding:11px 15px;cursor:pointer;font-size:10px;letter-spacing:.1em;text-transform:uppercase}.lightbox-image{max-width:90vw;max-height:75vh}.lightbox .modal-box{max-width:900px;padding:15px}.lightbox .lightbox-image{width:auto;margin:0 auto}.lightbox .close{z-index:3;background:#08090b99;width:34px;height:34px}    .modal-box video{width:100%;display:block;margin:20px 0;background:#000}.modal-box video[hidden]{display:none}.modal-box canvas{display:block;width:100%;max-height:65vh;object-fit:contain;margin:20px 0}.modal-box canvas[hidden]{display:none}.modal-play{border:1px solid #ffffff55;background:#101114;padding:9px 13px;color:#f5f5f2;font-size:10px;letter-spacing:.08em;cursor:pointer}.modal-box video{width:100%;display:block;margin:20px 0;background:#000}.modal-box video[hidden]{display:none}.modal-box canvas{display:block;width:100%;max-height:65vh;object-fit:contain;margin:20px 0}.modal-box canvas[hidden]{display:none}.modal-play{border:1px solid #ffffff55;background:#101114;padding:9px 13px;color:#f5f5f2;font-size:10px;letter-spacing:.08em;cursor:pointer}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}    @media(max-width:800px){.nav{height:66px;padding:0 5vw;grid-template-columns:1fr auto auto;gap:14px}.menu-toggle{display:block;font-size:10px;letter-spacing:.12em}.navlinks{display:none;position:absolute;top:65px;left:0;right:0;padding:22px 6vw;background:#090a0cf5;border-bottom:1px solid var(--line);flex-direction:column;align-items:start;gap:22px}.navlinks.open{display:flex}.hero{height:94svh;min-height:650px}.hero-copy{top:20%}.hero h1{font-size:clamp(57px,13vw,100px)}.car-stage{width:104vw;height:270px;top:51%}.video-state{bottom:120px}.selectors{bottom:52px;width:94%;justify-content:center;gap:6px}.car-select{min-width:0;padding:12px 10px;font-size:8px;letter-spacing:.08em}.scroll-cue{display:none}.section{padding:88px 6vw}.category-grid{grid-template-columns:repeat(2,1fr)}.category{height:230px}.category:last-child{grid-column:auto;height:230px}.video-grid{grid-template-columns:repeat(2,1fr)}.image-grid{grid-template-columns:repeat(2,1fr)}.image-card:nth-child(2),.image-card:nth-child(4){margin-top:0}.review-grid{grid-template-columns:1fr}.section-head{align-items:start;gap:20px;flex-direction:column}.section-intro{margin:0}}    @media(max-width:430px){.brand{font-size:16px}.brand-logo{width:125px;max-height:44px}.avatar{width:27px;height:27px}.profile-label{display:none}.hero h1{font-size:15vw}.car-stage{height:220px;top:53%}.video-state{bottom:125px;font-size:8px}.selectors{bottom:49px}.car-select{padding:11px 7px;font-size:7px}.section{padding:74px 5vw}.category{height:190px;padding:15px}.category:last-child{grid-column:auto;height:190px}.category h3{font-size:15px}.video-grid{grid-template-columns:1fr}.image-grid{gap:8px}.media-meta{left:12px;right:12px;bottom:12px}.media-meta b{font-size:12px}.footer{padding:25px 5vw;gap:15px;flex-wrap:wrap}}    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}  </style></head><body>  <nav class="nav" aria-label="Main navigation" id="top"><a class="brand" href="#top" aria-label="Solo Ventures home"><img class="brand-logo" src="public/images/solo-ventures-logo.png" alt="Solo Ventures"></a><button class="menu-toggle" aria-expanded="false" aria-label="Open menu">MENU</button><div class="navlinks"><a href="#types">Car type</a><a href="rent.html">Rent a car</a><a href="#videos">Videos</a><a href="#images">Images</a><a href="#reviews">Reviews</a></div><div class="navright"><button class="profile-button" aria-expanded="false"><span class="avatar" aria-hidden="true">N</span><span class="profile-label">Profile</span></button><div class="profile-menu"><a href="#profile">My profile</a><a href="#settings">Settings</a><a href="#signin">Sign in</a></div></div></nav>  <main>    <section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><div class="eyebrow">A more considered drive</div><h1 id="hero-title"><span>Book. <strong class="hero-accent">Drive</strong>.</span><span>Explore.</span></h1><div class="hero-kicker">The road, on your terms</div></div>      <div class="car-stage" aria-live="polite"><img id="hero-poster" class="hero-poster" alt="" hidden><canvas id="hero-canvas" aria-hidden="true" hidden></canvas><video id="hero-video" muted loop playsinline preload="none"></video><svg class="hero-car" viewBox="0 0 1000 360" role="img" aria-label="Stylized cinematic car illustration"><defs><linearGradient id="paint" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#d9e0e3"/><stop offset=".36" stop-color="#727c83"/><stop offset=".68" stop-color="#323a41"/><stop offset="1" stop-color="#a5afb5"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#62717d"/><stop offset="1" stop-color="#12171c"/></linearGradient><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#ffffff30"/><stop offset="1" stop-color="#00000040"/></linearGradient></defs><ellipse cx="500" cy="302" rx="363" ry="22" fill="#000" opacity=".7"/><path class="car-body" fill="url(#paint)" d="M106 249c12-20 48-35 98-47l107-28 90-72c23-18 56-27 105-27h112c55 0 89 14 124 47l69 67 87 28c23 8 40 20 46 38l9 33c2 10-4 18-15 20l-81 6c-7-48-40-76-86-76-47 0-78 29-85 78l-404-2c-8-48-39-76-86-76-46 0-78 29-85 75l-82-7c-14-1-22-11-20-23l11-34z"/><path fill="url(#glass)" d="m343 171 76-60c18-14 46-21 83-21h33v81H343zm210-81h64c42 0 68 11 97 38l44 43H553V90z"/><path d="m343 171 76-60c18-14 46-21 83-21h97c42 0 68 11 97 38l44 43H343z" fill="none" stroke="#ffffff55" stroke-width="3"/><path d="M554 92v77" stroke="#bac3c9" stroke-width="3" opacity=".6"/><path d="m107 248 105-2m596-2 135 9" stroke="#15191d" stroke-width="10"/><path d="M119 246c35-15 77-26 124-35m548 8 119 29" fill="none" stroke="#f5f5f4" stroke-width="5" opacity=".7"/><path d="M132 276h55m620 0h57" stroke="#fff" stroke-width="4" opacity=".35"/><circle cx="289" cy="278" r="55" fill="#090b0d" stroke="#71787d" stroke-width="5"/><circle cx="289" cy="278" r="33" fill="#252b30" stroke="#b5bdc1" stroke-width="3"/><circle cx="289" cy="278" r="9" fill="#aab2b7"/><circle cx="711" cy="278" r="55" fill="#090b0d" stroke="#71787d" stroke-width="5"/><circle cx="711" cy="278" r="33" fill="#252b30" stroke="#b5bdc1" stroke-width="3"/><circle cx="711" cy="278" r="9" fill="#aab2b7"/><path d="M126 239q-16 5-22 19l-3 13h38l10-23zm751 12 32 8 9 16h-37z" fill="#edf4f6"/><path d="M394 181h27m204 0h27" stroke="#fff" stroke-width="3" opacity=".55"/><path d="m141 217 180-45m465 20 84 22" stroke="#fff" stroke-width="2" opacity=".3"/></svg></div>      <div class="video-state" id="video-state" role="status">Loading · Suzuki Swift</div><div class="selectors" role="group" aria-label="Choose hero car"><button class="car-select" data-car="ertiga">Ertiga</button><button class="car-select active" data-car="swift">Suzuki Swift</button></div><a class="scroll-cue" href="#types">Scroll to discover &#8595;</a>    </section>    <section class="section categories" id="types"><div class="section-head"><div><div class="overline">Find your kind of drive</div><h2>Made for the moment.</h2></div><p class="section-intro">From the long way home to the road less travelled, find the machine that makes every mile matter.</p></div><div class="category-grid" id="category-grid"></div></section>    <section class="section" id="videos"><div class="section-head"><div><div class="overline">In motion</div><h2>The drive, in focus.</h2></div><p class="section-intro">A closer look at the details, design and character behind every remarkable drive.</p></div><div class="video-grid" id="video-grid"></div></section>    <section class="section gallery" id="images"><div class="section-head"><div><div class="overline">Form & feeling</div><h2>Worth a second look.</h2></div><p class="section-intro">The fine lines. The considered details. The moments between destinations.</p></div><div class="image-grid" id="image-grid"></div></section>    <section class="section reviews" id="reviews"><div class="section-head"><div><div class="overline">Words from the road</div><h2>Experiences that stay.</h2></div><p class="section-intro">A few words from drivers who found their next favourite drive with Solo Ventures.</p></div><div class="review-grid"><article class="review"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>“The whole experience felt effortless. Picking up the car was as memorable as driving it.”</blockquote><cite>Alex M. · London</cite></article><article class="review"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>“A beautiful car, a beautiful route, and a team that thought of every detail.”</blockquote><cite>Priya K. · Mumbai</cite></article><article class="review"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>“Finally, a way to experience these cars that feels as special as the cars themselves.”</blockquote><cite>James R. · New York</cite></article></div></section>  </main><footer class="footer"><a class="brand" href="#top" aria-label="Solo Ventures"><img class="brand-logo" src="public/images/solo-ventures-logo.png" alt="Solo Ventures"></a><span>Drive something unforgettable.</span><span>© Solo Ventures 2026</span></footer>  <div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-box"><button class="close" aria-label="Close">×</button><h3 id="modal-title">Suzuki Swift</h3><p id="modal-copy"></p><video id="modal-video" controls playsinline hidden></video><canvas id="modal-canvas" aria-hidden="true" hidden></canvas><button type="button" class="modal-play" id="modal-play" hidden>Pause video</button><img id="modal-art" alt=""><button class="modal-action" id="modal-select">Select for hero</button></div></div>  <div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded image"><div class="modal-box"><button class="close" aria-label="Close">×</button><img class="lightbox-image" alt=""></div></div>  <script>
+  const cars = [
+    { id: 'ertiga', name: 'ERTIGA', model: 'Maruti Suzuki Ertiga', video: 'public/videos/ertiga-driving.mp4', heroVideo: 'public/videos/ertiga-running-cutout.webm', heroChromaKey: true, poster: 'public/images/ertiaga front .jpeg', color: '#aeb6b7' },
+    { id: 'swift', name: 'SUZUKI SWIFT', model: 'Suzuki Swift', video: 'public/videos/swift-gallery-faststart.mp4', heroVideo: 'public/videos/swift-hero-cutout.mp4', heroChromaKey: true, poster: 'public/images/swift-car.jpg', color: '#d54c32' }
+  ];
+  const categories = [['7 Seater','More room for the journey.'],['5 Seater','Made for an easy drive.']];
+  const galleryImages = [
+    { name: 'Ertiga · Front view', alt: 'Maruti Suzuki Ertiga seen from the front', src: 'public/images/ertiaga front .jpeg' },
+    { name: 'Ertiga · Side detail', alt: 'Maruti Suzuki Ertiga side and front detail', src: 'public/images/ertiga side face opp .jpeg' },
+    { name: 'Ertiga · Front three-quarter', alt: 'Maruti Suzuki Ertiga from a front three-quarter angle', src: 'public/images/ertiga side face2.jpeg' },
+    { name: 'Suzuki Swift', alt: 'Red Suzuki Swift', src: 'public/images/swift-car.jpg' },
+  ];
+  const colorSet = ['#9daab2','#a88770','#aeb5b8','#717e89','#b4a58d','#657580','#9c9b91','#8e6d5e'];
+  const svgCar = (color='#9daab2') => `<svg class="card-art" viewBox="0 0 1000 360" role="img" aria-label="Stylized premium car concept illustration"><defs><linearGradient id="paint-${color.slice(1)}" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#edf0ef"/><stop offset=".35" stop-color="${color}"/><stop offset="1" stop-color="#22272c"/></linearGradient><linearGradient id="glass-${color.slice(1)}" x2="0" y2="1"><stop stop-color="#75858d"/><stop offset="1" stop-color="#101419"/></linearGradient></defs><ellipse cx="500" cy="306" rx="355" ry="19" fill="#000" opacity=".65"/><path fill="url(#paint-${color.slice(1)})" d="M105 247q24-28 99-46l107-27 91-71q25-22 91-22h104q71 0 123 49l62 65 88 27q39 12 45 43l-4 26-87 6q-14-71-87-71-71 0-85 73H379q-13-73-85-73t-86 71l-85-8q-23-3-21-20z"/><path fill="url(#glass-${color.slice(1)})" d="m339 171 77-59q23-18 75-18h47v78zm219-77h43q56 0 91 36l39 42H558z"/><path d="M557 95v76" stroke="#fff8" stroke-width="3"/><path d="M118 244h53m639 3 69 7" stroke="#fff" stroke-width="5" opacity=".6"/><g fill="#080a0c" stroke="#879096" stroke-width="5"><circle cx="294" cy="279" r="54"/><circle cx="712" cy="279" r="54"/></g><g fill="#879096"><circle cx="294" cy="279" r="28"/><circle cx="712" cy="279" r="28"/></g><path d="M110 258h36m737 0h33" stroke="#f5f6f3" stroke-width="9"/></svg>`;
+  const conceptUrl = color => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgCar(color));
+
+  const typeGrid = document.querySelector('#category-grid');
+  typeGrid.innerHTML = categories.map(([name, sub], i) => `<a class="category" href="#images">${i === 0 ? `<img class="category-photo" src="${encodeURI('public/images/ertiga-thumbnail.jpeg')}" alt="" loading="lazy">` : `<img class="category-photo" src="${encodeURI('public/images/swift-car.jpg')}" alt="" loading="lazy">`}<div><h3>${name}</h3><small>${sub}</small></div></a>`).join('');
+  document.querySelector('#video-grid').innerHTML = cars.map((car, i) => `<article class="media-card video-card" tabindex="0" role="button" data-index="${i}" aria-label="View ${car.model} video">${car.poster ? `<img class="gallery-photo" src="${encodeURI(car.poster)}" alt="" loading="lazy">` : svgCar(car.color)}<div class="media-meta"><b>${car.model}</b><span class="play" aria-hidden="true">&#9654;</span></div></article>`).join('');
+  document.querySelector('#image-grid').innerHTML = galleryImages.map((image, i) => `<article class="media-card image-card" tabindex="0" role="button" data-index="${i}" aria-label="Expand ${image.alt}"><img class="gallery-photo" src="${encodeURI(image.src)}" alt="${image.alt}" loading="lazy"><div class="media-meta"><b>${image.name}</b><span class="play" aria-hidden="true">&#8599;</span></div></article>`).join('');
+
+  const state = document.querySelector('#video-state');
+  const stage = document.querySelector('.car-stage');
+  const heroVideo = document.querySelector('#hero-video');
+  const heroCanvas = document.querySelector('#hero-canvas');
+  let selected = 'swift';
+  const selectedCar = () => cars.find(car => car.id === selected);
+  function loadHeroVideo(car) {
+    heroVideo.pause();
+    heroVideo.style.opacity = '0';
+    heroCanvas.hidden = !car.heroChromaKey;
+    heroCanvas.style.opacity = '0';
+    heroVideo.dataset.usingOverlay = car.heroVideo ? 'true' : 'false';
+    const heroCar = document.querySelector('.hero-car');
+    const heroPoster = document.querySelector('#hero-poster');
+    if (car.poster) {
+      heroPoster.src = encodeURI(car.poster);
+      heroPoster.alt = `${car.model} video poster`;
+      heroPoster.hidden = false;
+      heroPoster.style.opacity = '1';
+      heroCar.style.opacity = '0';
+    } else {
+      heroPoster.hidden = true;
+      heroPoster.removeAttribute('src');
+      heroCar.style.opacity = '1';
+    }
+    state.textContent = `Loading · ${car.model}`;
+    heroVideo.src = car.heroVideo || car.video;
+    heroVideo.load();
+    heroVideo.play().catch(() => {});
+  }
+  function drawKeyedVideo(video, canvas, timestamp = performance.now(), lastFrame = { time: 0 }) {
+    if (video.paused || !video.videoWidth || canvas.hidden) return;
+    if (timestamp - lastFrame.time < 80) {
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(now => drawKeyedVideo(video, canvas, now, lastFrame));
+      else window.setTimeout(() => window.requestAnimationFrame(now => drawKeyedVideo(video, canvas, now, lastFrame)), 33);
+      return;
+    }
+    lastFrame.time = timestamp;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    const maxWidth = window.innerWidth < 700 ? 360 : 480;
+    const width = Math.min(video.videoWidth, maxWidth);
+    const height = Math.round(width * video.videoHeight / video.videoWidth);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    context.drawImage(video, 0, 0, width, height);
+    const frame = context.getImageData(0, 0, width, height);
+    const pixels = frame.data;
+    for (let i = 0; i < pixels.length; i += 4) {
+      const red = pixels[i], green = pixels[i + 1], blue = pixels[i + 2];
+      const spill = green - Math.max(red, blue);
+      if (spill > 28) {
+        const alpha = Math.max(0, Math.min(255, Math.round((125 - spill) * 255 / 97)));
+        pixels[i + 3] = Math.min(pixels[i + 3], alpha);
+        pixels[i + 1] = Math.round(Math.max(red, blue) + spill * alpha / 255);
+      }
+    }
+    context.putImageData(frame, 0, 0);
+    canvas.style.opacity = '1';
+    if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(now => drawKeyedVideo(video, canvas, now, lastFrame));
+    else window.setTimeout(() => window.requestAnimationFrame(now => drawKeyedVideo(video, canvas, now, lastFrame)), 33);
+  }
+  function drawKeyedFrame() { drawKeyedVideo(heroVideo, heroCanvas, performance.now()); }
+  heroVideo.addEventListener('canplay', () => {
+    document.querySelector('#hero-poster').style.opacity = '0';
+    document.querySelector('.hero-car').style.opacity = '0';
+    if (selectedCar().heroChromaKey && heroVideo.dataset.usingOverlay === 'true') {
+      heroVideo.style.opacity = '0';
+      heroCanvas.hidden = false;
+      drawKeyedFrame();
+    } else {
+      heroVideo.style.opacity = '1';
+      heroCanvas.hidden = true;
+    }
+    state.textContent = `Now showing · ${selectedCar().model}`;
+  });
+  heroVideo.addEventListener('error', () => {
+    heroVideo.style.opacity = '0';
+    const car = selectedCar();
+    if (car.heroVideo && heroVideo.dataset.usingOverlay === 'true') {
+      heroVideo.dataset.usingOverlay = 'false';
+      heroVideo.src = car.video;
+      heroVideo.load();
+      heroVideo.play().catch(() => {});
+      return;
+    }
+    heroCanvas.hidden = true;
+    heroCanvas.style.opacity = '0';
+    document.querySelector('#hero-poster').style.opacity = car.poster ? '1' : '0';
+    document.querySelector('.hero-car').style.opacity = car.poster ? '0' : '1';
+    state.textContent = `Concept visual · ${selectedCar().model} · video asset needed`;
+  });
+  loadHeroVideo(selectedCar());
+  document.querySelectorAll('.car-select').forEach(button => {
+    button.setAttribute('aria-pressed', button.dataset.car === selected);
+    button.addEventListener('click', () => {
+      const car = cars.find(item => item.id === button.dataset.car);
+      if (!car) return;
+      selected = car.id;
+      document.querySelectorAll('.car-select').forEach(item => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      stage.style.opacity = '0';
+      window.setTimeout(() => { stage.style.opacity = '1'; }, 160);
+      document.querySelector('.hero-car').setAttribute('aria-label', `Stylized ${car.model} concept illustration. Add video at ${car.video}`);
+      loadHeroVideo(car);
+    });
+  });
+
+  const videoModal = document.querySelector('#video-modal');
+  const modalVideo = document.querySelector('#modal-video');
+  const modalCanvas = document.querySelector('#modal-canvas');
+  const modalPlay = document.querySelector('#modal-play');
+  const modalArt = document.querySelector('#modal-art');
+  function openVideo(car) {
+    heroVideo.pause();
+    modalVideo.pause();
+    modalVideo.hidden = false;
+    modalVideo.style.opacity = car.videoChromaKey ? '0' : '1';
+    modalVideo.controls = !car.videoChromaKey;
+    modalCanvas.hidden = true;
+    modalCanvas.style.opacity = '0';
+    modalPlay.hidden = true;
+    modalArt.hidden = false;
+    modalVideo.removeAttribute('src');
+    modalVideo.preload = 'metadata';
+    modalVideo.src = car.video;
+    const modalCopy = document.querySelector('#modal-copy');
+    modalVideo.oncanplay = () => {
+      modalArt.hidden = true;
+      modalCopy.textContent = `${car.model} video is ready to play.`;
+      if (car.videoChromaKey) {
+        modalCanvas.hidden = false;
+        modalPlay.hidden = false;
+        modalVideo.play().catch(() => {});
+        modalPlay.textContent = 'Pause video';
+        drawKeyedVideo(modalVideo, modalCanvas);
+      } else modalVideo.play().catch(() => {});
+    };
+    modalVideo.onerror = () => {
+      modalVideo.hidden = true;
+      modalCanvas.hidden = true;
+      modalPlay.hidden = true;
+      modalArt.hidden = false;
+      modalCopy.textContent = `The ${car.model} video could not be loaded. Check that ${car.video} is available.`;
+    };
+    videoModal.querySelector('h3').textContent = car.model;
+    modalCopy.textContent = `Loading video for ${car.model}…`;
+    modalArt.src = encodeURI(car.poster);
+    modalArt.alt = `${car.model} photo`;
+    videoModal.classList.add('open');
+    modalVideo.load();
+    modalPlay.onclick = () => {
+      if (modalVideo.paused) { modalVideo.play().catch(() => {}); modalPlay.textContent = 'Pause video'; }
+      else { modalVideo.pause(); modalPlay.textContent = 'Play video'; }
+    };
+    document.querySelector('#modal-select').onclick = () => {
+      videoModal.classList.remove('open');
+      modalVideo.pause();
+      document.querySelector(`.car-select[data-car="${car.id}"]`).click();
+    };
+  }
+  function bindKeyboardCard(card, action) {
+    card.addEventListener('click', action);
+    card.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); action(); }
+    });
+  }
+  document.querySelectorAll('.video-card').forEach(card => bindKeyboardCard(card, () => openVideo(cars[Number(card.dataset.index)])));
+  const lightbox = document.querySelector('#lightbox');
+  document.querySelectorAll('.image-card').forEach(card => bindKeyboardCard(card, () => {
+    const i = Number(card.dataset.index), image = lightbox.querySelector('img');
+    image.src = encodeURI(galleryImages[i].src);
+    image.alt = galleryImages[i].alt;
+    lightbox.classList.add('open');
+  }));
+  function closeModal(modal) {
+    modal.classList.remove('open');
+    if (modal === videoModal) { modalVideo.pause(); modalVideo.removeAttribute('src'); modalVideo.load(); modalCanvas.hidden = true; modalPlay.hidden = true; heroVideo.play().catch(() => {}); }
+  }
+  document.querySelectorAll('.modal').forEach(modal => {
+    modal.querySelector('.close').addEventListener('click', () => closeModal(modal));
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(modal); });
+  });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') document.querySelectorAll('.modal.open').forEach(closeModal); });
+  const menu = document.querySelector('.navlinks'), menuButton = document.querySelector('.menu-toggle');
+  menuButton.addEventListener('click', () => { const open = menu.classList.toggle('open'); menuButton.setAttribute('aria-expanded', String(open)); });
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.classList.remove('open'); menuButton.setAttribute('aria-expanded', 'false'); }));
+  const profileButton = document.querySelector('.profile-button'), profileMenu = document.querySelector('.profile-menu');
+  profileButton.addEventListener('click', () => { const open = profileMenu.classList.toggle('open'); profileButton.setAttribute('aria-expanded', String(open)); });
+  document.addEventListener('click', event => { if (!event.target.closest('.navright')) { profileMenu.classList.remove('open'); profileButton.setAttribute('aria-expanded', 'false'); } });
+  window.addEventListener('scroll', () => document.querySelector('.nav').classList.toggle('scrolled', scrollY > 24), { passive: true });
+</script></body></html>
