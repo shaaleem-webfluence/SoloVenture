@@ -20,6 +20,9 @@
     @media(max-width:540px){.navlinks{justify-content:flex-start;gap:22px}.navlinks a{white-space:nowrap;font-size:9px}.nav-action{padding:10px 12px}.booking-page{padding:42px 5vw 60px}.intro{margin-bottom:26px}.booking-card{padding:22px 17px}.form-grid{gap:15px 10px}.date-row{gap:10px}.experience-card{min-height:310px;padding:23px}.field input,.field select{font-size:11px;padding-left:10px}.footer{padding:22px 5vw;flex-wrap:wrap}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
+  <style>
+    .availability-picker{border:1px solid var(--line);background:#0b0c0e;padding:14px;margin-top:2px}.availability-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.availability-month{font:600 13px var(--display)}.availability-nav{display:flex;gap:5px}.availability-nav button{width:32px;height:30px;border:1px solid #ffffff32;background:#111215;cursor:pointer}.availability-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.availability-weekday{text-align:center;color:#8f9094;font-size:8px;text-transform:uppercase;padding:3px 0 5px}.availability-day,.availability-blank{min-height:34px}.availability-day{border:1px solid #ffffff16;background:#101114;color:#eee;cursor:pointer;font-size:10px}.availability-day:hover:not(:disabled){border-color:var(--gold)}.availability-day:disabled{opacity:.42;cursor:not-allowed}.availability-day.blocked{background:#492523;border-color:#a95b4e;color:#f1b3aa;text-decoration:line-through}.availability-day.selected{outline:2px solid var(--gold);outline-offset:-2px;background:#6c431f}.availability-legend{display:flex;gap:13px;flex-wrap:wrap;color:#a2a3a6;font-size:9px;margin-top:11px}.availability-legend i{display:inline-block;width:9px;height:9px;margin-right:5px;vertical-align:-1px;background:#101114;border:1px solid #ffffff35}.availability-legend .blocked-mark{background:#492523}.availability-legend .selected-mark{background:#6c431f}.availability-feedback{font-size:10px;color:#f0ba80;line-height:1.5;margin:10px 0 0;min-height:15px}.availability-feedback.error{color:#ff9a8e}
+  </style>
 </head>
 <body>
   <header class="nav">
@@ -35,7 +38,9 @@
         <form id="booking-form" class="form-grid">
           <div class="field"><label for="car-name">Car name</label><select id="car-name" name="car" required><option value="ertiga">Maruti Suzuki Ertiga</option><option value="swift">Suzuki Swift</option></select></div>
           <div class="field"><label for="car-type">Vehicle type</label><select id="car-type" name="type" required><option>7 Seater</option><option>5 Seater</option></select></div>
-          <div class="field full"><label>Rental dates</label><div class="date-row"><div class="field"><label for="date-from">From</label><input id="date-from" name="dateFrom" type="date" required></div><div class="field"><label for="date-to">To</label><input id="date-to" name="dateTo" type="date" required></div></div></div>
+          <div class="field full"><label>Rental dates</label><div class="date-row"><div class="field"><label for="date-from">From</label><input id="date-from" name="dateFrom" type="date" required></div><div class="field"><label for="date-to">To</label><input id="date-to" name="dateTo" type="date" required></div></div>
+            <section class="availability-picker" aria-label="Availability calendar"><div class="availability-head"><strong class="availability-month" id="availability-month">Loading availability…</strong><div class="availability-nav"><button type="button" id="availability-prev" aria-label="Previous month">‹</button><button type="button" id="availability-next" aria-label="Next month">›</button></div></div><div class="availability-days" id="availability-days"></div><div class="availability-legend"><span><i></i>Available</span><span><i class="blocked-mark"></i>Unavailable</span><span><i class="selected-mark"></i>Selected</span></div><p class="availability-feedback" id="availability-feedback" role="status" aria-live="polite">Loading shared availability…</p></section>
+          </div>
           <div class="field"><label for="customer-name">Your name</label><input id="customer-name" name="customerName" autocomplete="name" placeholder="Full name" required></div>
           <div class="field"><label for="customer-phone">Your WhatsApp number · India</label><input id="customer-phone" name="customerPhone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="16" placeholder="10-digit mobile number" required></div>
           <div class="field full"><label for="booking-contact">Send booking to</label><select id="booking-contact" name="bookingContact" required><option value="917418015040">+91 74180 15040</option><option value="918056915040">+91 80569 15040</option></select></div>
@@ -83,16 +88,165 @@
     fromDate.min = localToday;
     toDate.min = localToday;
     fromDate.addEventListener('change', () => {
+      fromDate.setCustomValidity('');
+      toDate.setCustomValidity('');
       toDate.min = fromDate.value || localToday;
       if (toDate.value && toDate.value < toDate.min) toDate.value = '';
+      if (fromDate.value) {
+        const selectedMonth = new Date(`${fromDate.value}T00:00:00`);
+        calendarMonth = new Date(selectedMonth.getFullYear(), selectedMonth.getMonth(), 1);
+      }
+      updateAvailabilityFeedback();
+      renderAvailabilityCalendar();
     });
+    const availabilityDays = document.querySelector('#availability-days');
+    const availabilityMonth = document.querySelector('#availability-month');
+    const availabilityFeedback = document.querySelector('#availability-feedback');
+    const unavailableByVehicle = { ertiga: new Set(), swift: new Set() };
+    const calendarToday = new Date();
+    calendarToday.setHours(0, 0, 0, 0);
+    let calendarMonth = new Date(calendarToday.getFullYear(), calendarToday.getMonth(), 1);
+    let availabilityLoaded = false;
+    let availabilityLoading = false;
+    const calendarDateKey = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    const calendarMonthFormatter = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' });
+    function calendarRange() {
+      const from = new Date(calendarToday.getFullYear(), calendarToday.getMonth(), 1);
+      const to = new Date(calendarToday.getFullYear(), calendarToday.getMonth() + 13, 0);
+      return { from: calendarDateKey(from), to: calendarDateKey(to) };
+    }
+    async function loadAvailability() {
+      if (availabilityLoading) return;
+      availabilityLoading = true;
+      const range = calendarRange();
+      try {
+        const response = await fetch(`/api/availability?from=${range.from}&to=${range.to}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error('Availability could not be loaded.');
+        const data = await response.json();
+        for (const id of Object.keys(unavailableByVehicle)) unavailableByVehicle[id] = new Set(data.unavailable?.[id] || []);
+        availabilityLoaded = true;
+        fromDate.max = range.to;
+        toDate.max = range.to;
+        availabilityFeedback.classList.remove('error');
+        availabilityFeedback.textContent = 'Shared availability updated. Select available dates or enter them above.';
+        renderAvailabilityCalendar();
+      } catch {
+        availabilityLoaded = false;
+        availabilityFeedback.classList.add('error');
+        availabilityFeedback.textContent = 'Live availability is temporarily unavailable. WhatsApp requests will still be confirmed by the team.';
+        renderAvailabilityCalendar();
+      } finally { availabilityLoading = false; }
+    }
+    function updateAvailabilityFeedback() {
+      const blocked = unavailableByVehicle[carSelect.value];
+      if (fromDate.value && blocked.has(fromDate.value)) {
+        availabilityFeedback.textContent = 'This vehicle is unavailable on the selected pickup date.';
+        availabilityFeedback.classList.add('error');
+        return false;
+      }
+      if (fromDate.value && toDate.value && toDate.value >= fromDate.value) {
+        let cursor = new Date(`${fromDate.value}T00:00:00`);
+        const end = new Date(`${toDate.value}T00:00:00`);
+        while (cursor <= end) {
+          const key = calendarDateKey(cursor);
+          if (blocked.has(key)) {
+            availabilityFeedback.textContent = `This vehicle is unavailable on ${key}. Choose different rental dates.`;
+            availabilityFeedback.classList.add('error');
+            return false;
+          }
+          cursor.setDate(cursor.getDate() + 1);
+        }
+      }
+      availabilityFeedback.classList.remove('error');
+      availabilityFeedback.textContent = availabilityLoaded ? 'Selected dates are available to request. The team will confirm on WhatsApp.' : 'Availability could not be checked live; the team will confirm your dates on WhatsApp.';
+      return true;
+    }
+    function setCalendarDate(key) {
+      fromDate.setCustomValidity('');
+      toDate.setCustomValidity('');
+      if (!fromDate.value || toDate.value) {
+        fromDate.value = key;
+        toDate.value = '';
+      } else if (key < fromDate.value) {
+        fromDate.value = key;
+      } else {
+        toDate.value = key;
+      }
+      toDate.min = fromDate.value || localToday;
+      updateAvailabilityFeedback();
+      renderAvailabilityCalendar();
+    }
+    function renderAvailabilityCalendar() {
+      availabilityMonth.textContent = calendarMonthFormatter.format(calendarMonth);
+      const firstMonth = new Date(calendarToday.getFullYear(), calendarToday.getMonth(), 1);
+      const lastMonth = new Date(calendarToday.getFullYear(), calendarToday.getMonth() + 12, 1);
+      document.querySelector('#availability-prev').disabled = calendarMonth <= firstMonth;
+      document.querySelector('#availability-next').disabled = calendarMonth >= lastMonth;
+      availabilityDays.replaceChildren();
+      const labels = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+      for (const label of labels) {
+        const item = document.createElement('span');
+        item.className = 'availability-weekday';
+        item.textContent = label;
+        availabilityDays.append(item);
+      }
+      const offset = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), 1).getDay();
+      const count = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 0).getDate();
+      for (let i = 0; i < offset; i += 1) {
+        const blank = document.createElement('span');
+        blank.className = 'availability-blank';
+        availabilityDays.append(blank);
+      }
+      for (let day = 1; day <= count; day += 1) {
+        const date = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), day);
+        const key = calendarDateKey(date);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'availability-day';
+        button.textContent = String(day);
+        const blocked = unavailableByVehicle[carSelect.value].has(key);
+        button.disabled = date < calendarToday || blocked || !availabilityLoaded;
+        if (blocked) button.classList.add('blocked');
+        if (key === fromDate.value || key === toDate.value) button.classList.add('selected');
+        button.setAttribute('aria-label', `${calendarMonthFormatter.format(date)} ${day}, ${blocked ? 'unavailable' : 'available'}`);
+        button.addEventListener('click', () => setCalendarDate(key));
+        availabilityDays.append(button);
+      }
+    }
+    document.querySelector('#availability-prev').addEventListener('click', () => {
+      calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1);
+      if (calendarMonth < new Date(calendarToday.getFullYear(), calendarToday.getMonth(), 1)) calendarMonth = new Date(calendarToday.getFullYear(), calendarToday.getMonth(), 1);
+      renderAvailabilityCalendar();
+    });
+    document.querySelector('#availability-next').addEventListener('click', () => {
+      const lastMonth = new Date(calendarToday.getFullYear(), calendarToday.getMonth() + 12, 1);
+      if (calendarMonth < lastMonth) calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1);
+      renderAvailabilityCalendar();
+    });
+    document.querySelector('#date-to').addEventListener('change', () => {
+      toDate.setCustomValidity('');
+      updateAvailabilityFeedback();
+    });
+    carSelect.addEventListener('change', () => { updateAvailabilityFeedback(); renderAvailabilityCalendar(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) loadAvailability(); });
+    window.setInterval(() => { if (!document.hidden) loadAvailability(); }, 60000);
+    renderAvailabilityCalendar();
+    loadAvailability();
     document.querySelector('#booking-form').addEventListener('submit', event => {
       event.preventDefault();
+      fromDate.setCustomValidity('');
+      toDate.setCustomValidity('');
       if (!event.currentTarget.reportValidity()) return;
       if (toDate.value < fromDate.value) {
         toDate.setCustomValidity('The return date must be on or after the pickup date.');
         toDate.reportValidity();
         toDate.addEventListener('input', () => toDate.setCustomValidity(''), { once: true });
+        return;
+      }
+      if (!updateAvailabilityFeedback()) {
+        fromDate.setCustomValidity('The selected date range includes a date when this vehicle is unavailable.');
+        fromDate.reportValidity();
+        fromDate.addEventListener('input', () => fromDate.setCustomValidity(''), { once: true });
         return;
       }
       const values = new FormData(event.currentTarget);

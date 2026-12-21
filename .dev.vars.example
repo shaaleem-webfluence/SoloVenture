@@ -1,0 +1,3 @@
+# Copy to .dev.vars for loopback-only local development.
+AUTH_MODE=local
+ACCESS_ADMIN_EMAILS=first-admin@example.test,second-admin@example.test

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Availability Admin · Solo Ventures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#08090b;--panel:#111215;--white:#f5f5f2;--muted:#a2a3a6;--line:#ffffff20;--gold:#f08b2b;--green:#1d7658;--red:#743b36;--sans:'DM Sans',Arial,sans-serif;--display:'Manrope',Arial,sans-serif}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--white);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.top{height:68px;padding:0 max(5vw,calc((100vw - 1080px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.logo{width:136px;max-height:48px;object-fit:contain}.back{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#d2d3d5}.wrap{max-width:900px;margin:auto;padding:42px 22px 70px}.eyebrow{font-size:10px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}.heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:23px}.heading h1{font:700 clamp(34px,7vw,52px)/1.05 var(--display);letter-spacing:-.06em;margin:10px 0 0}.sync{color:var(--muted);font-size:11px;text-align:right;line-height:1.5}.card{border:1px solid var(--line);background:var(--panel);padding:clamp(16px,4vw,28px)}.controls{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;margin-bottom:23px}.vehicle{height:46px;padding:0 12px;background:#090a0c;border:1px solid #ffffff35;color:var(--white);font-size:13px;min-width:0}.month-nav{display:flex;align-items:center;gap:9px}.month-label{min-width:128px;text-align:center;font:600 15px var(--display)}.icon-button,.refresh{height:42px;min-width:42px;border:1px solid #ffffff32;background:#090a0c;cursor:pointer}.icon-button{font-size:20px}.refresh{padding:0 13px;color:#d4d5d6;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.weekdays{margin-bottom:7px}.weekdays span{text-align:center;color:#97989c;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:6px 0}.day,.blank{min-height:clamp(42px,9vw,72px)}.day{border:1px solid #ffffff16;background:#0b0c0e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;transition:border-color .15s,background .15s;touch-action:manipulation}.day:hover:not(:disabled){border-color:var(--gold)}.day:focus-visible,.icon-button:focus-visible,.refresh:focus-visible,.vehicle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.day[aria-pressed="true"]{background:#492523;border-color:#a95b4e}.day[aria-pressed="false"]{background:#123b2c;border-color:#2f8062}.day:disabled{opacity:.42;cursor:not-allowed}.day-number{font-size:14px;font-weight:600}.day-state{font-size:8px;letter-spacing:.07em;text-transform:uppercase;color:#d5d5d5}.blank{border:1px solid transparent}.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;color:var(--muted);font-size:10px}.legend span{display:inline-flex;align-items:center;gap:7px}.swatch{height:11px;width:11px;border:1px solid #ffffff3a;background:#123b2c}.swatch.blocked{background:#492523}.help{margin:20px 0 0;border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:11px;line-height:1.65}.status{min-height:18px;margin:12px 0 0;color:#f2ba81;font-size:11px;line-height:1.5}.status.error{color:#ff9a8e}.loading{opacity:.55;pointer-events:none}
+    @media(max-width:600px){.top{height:62px;padding:0 5vw}.wrap{padding:31px 14px 48px}.heading{align-items:start;flex-direction:column}.sync{text-align:left}.controls{grid-template-columns:minmax(100px,1fr) auto}.refresh{grid-column:2}.month-nav{grid-column:1;grid-row:2;justify-content:space-between}.weekdays,.days{gap:4px}.day-state{font-size:7px;letter-spacing:0}.day,.blank{min-height:49px}.month-label{flex:1}.card{padding:15px 11px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}}
+  </style>
+  <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+  <style>
+    .range-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px;padding:15px;border:1px solid var(--line);background:#0b0c0e}.range-field{display:flex;flex-direction:column;gap:7px}.range-field label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#c5c6c8}.range-field input{width:100%;height:42px;padding:0 10px;border:1px solid #ffffff32;background:#111215;color:var(--white);font:12px var(--sans);color-scheme:dark}.range-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:9px}.range-action{min-height:44px;padding:9px 12px;border:1px solid #ffffff35;background:#101114;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.range-action.unavailable{background:#492523;border-color:#a95b4e}.range-action.available{background:#123b2c;border-color:#2f8062}.range-action:disabled{opacity:.45;cursor:not-allowed}.range-action:focus-visible,.range-field input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.day.selected-range{outline:2px solid var(--gold);outline-offset:-3px;box-shadow:inset 0 0 0 999px #f08b2b20}.legend .swatch.selected{background:#6c431f;border-color:var(--gold)}
+    @media(max-width:600px){.range-controls{gap:9px;padding:12px}.range-field input{height:44px}.range-actions{grid-template-columns:1fr}.range-action{min-height:46px}}
+  </style>
+</head>
+<body>
+  <header class="top"><a href="../index.html" aria-label="Solo Ventures home"><img class="logo" src="../public/images/solo-ventures-logo.png" alt="Solo Ventures"></a><a class="back" href="../rent.html">Customer site ↗</a></header>
+  <main class="wrap">
+    <div class="heading"><div><div class="eyebrow">Fleet operations</div><h1>Availability</h1></div><div class="sync" id="sync-status" role="status" aria-live="polite">Loading shared calendar…</div></div>
+    <section class="card" aria-label="Vehicle availability calendar">
+      <div class="controls"><label class="sr-only" for="vehicle">Vehicle</label><select class="vehicle" id="vehicle"><option value="ertiga">Maruti Suzuki Ertiga</option><option value="swift">Suzuki Swift</option></select><div class="month-nav"><button class="icon-button" id="previous-month" type="button" aria-label="Previous month">‹</button><strong class="month-label" id="month-label"></strong><button class="icon-button" id="next-month" type="button" aria-label="Next month">›</button></div><button class="refresh" id="refresh" type="button">Refresh</button></div>
+      <div class="range-controls" aria-label="Select dates and set availability">
+        <div class="range-field"><label for="range-from">From date</label><input id="range-from" type="date" required></div>
+        <div class="range-field"><label for="range-to">To date</label><input id="range-to" type="date" required></div>
+        <div class="range-actions"><button class="range-action unavailable" id="mark-unavailable" type="button" disabled>Mark selected dates unavailable</button><button class="range-action available" id="mark-available" type="button" disabled>Mark selected dates available</button></div>
+      </div>
+      <div class="weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div class="days" id="days" aria-label="Calendar days"></div>
+      <div class="legend"><span><i class="swatch" aria-hidden="true"></i>Available</span><span><i class="swatch blocked" aria-hidden="true"></i>Unavailable</span><span><i class="swatch selected" aria-hidden="true"></i>Selected range</span><span>Tap a start date, then an end date</span></div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="help">After confirming a WhatsApp booking, choose the vehicle and dates above, then mark them unavailable. WhatsApp bookings do not update this calendar automatically. When a booking is cancelled, select its dates and mark them available. Changes sync to the other administrator and the booking page.</p>
+    </section>
+  </main>
+  <script>
+    const vehicle = document.querySelector('#vehicle');
+    const days = document.querySelector('#days');
+    const monthLabel = document.querySelector('#month-label');
+    const syncStatus = document.querySelector('#sync-status');
+    const status = document.querySelector('#status');
+    const previous = document.querySelector('#previous-month');
+    const next = document.querySelector('#next-month');
+    const rangeFrom = document.querySelector('#range-from');
+    const rangeTo = document.querySelector('#range-to');
+    const markUnavailable = document.querySelector('#mark-unavailable');
+    const markAvailable = document.querySelector('#mark-available');
+    const unavailable = new Set();
+    let revision = 0;
+    let month = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let pending = false;
+    let calendarLoaded = false;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const latest = new Date(today);
+    latest.setDate(latest.getDate() + 730);
+    const dateKey = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    const minDate = dateKey(today);
+    const maxDate = dateKey(latest);
+    rangeFrom.min = minDate;
+    rangeFrom.max = maxDate;
+    rangeTo.min = minDate;
+    rangeTo.max = maxDate;
+    const monthName = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' });
+    function getSelectedRange() {
+      const from = rangeFrom.value;
+      const to = rangeTo.value || from;
+      if (!from || !to || from < minDate || to > maxDate || to < from) return null;
+      const count = Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000) + 1;
+      return count >= 1 && count <= 366 ? { from, to, count } : null;
+    }
+    function updateRangeControls() {
+      const selected = getSelectedRange();
+      markUnavailable.disabled = pending || !calendarLoaded || !selected;
+      markAvailable.disabled = pending || !calendarLoaded || !selected;
+    }
+    const rangeForMonth = () => {
+      const start = new Date(month.getFullYear(), month.getMonth(), 1);
+      const end = new Date(month.getFullYear(), month.getMonth() + 1, 0);
+      return { from: dateKey(start), to: dateKey(end) };
+    };
+
+    async function loadCalendar(announce = false) {
+      if (pending) return;
+      syncStatus.textContent = 'Syncing…';
+      const range = rangeForMonth();
+      try {
+        const response = await fetch(`/api/availability?from=${range.from}&to=${range.to}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error('Calendar could not be loaded.');
+        const data = await response.json();
+        revision = data.revision;
+        unavailable.clear();
+        for (const date of data.unavailable?.[vehicle.value] || []) unavailable.add(date);
+        calendarLoaded = true;
+        status.classList.remove('error');
+        render();
+        syncStatus.textContent = `Synced · revision ${revision}`;
+        if (announce) status.textContent = 'Calendar refreshed.';
+      } catch {
+        calendarLoaded = false;
+        syncStatus.textContent = 'Sync unavailable';
+        status.textContent = 'Could not load the shared calendar. Check your connection and refresh.';
+        status.classList.add('error');
+      }
+    }
+
+    function render() {
+      monthLabel.textContent = monthName.format(month);
+      previous.disabled = month.getFullYear() === today.getFullYear() && month.getMonth() === today.getMonth();
+      next.disabled = month.getFullYear() === latest.getFullYear() && month.getMonth() >= latest.getMonth();
+      updateRangeControls();
+      days.replaceChildren();
+      const firstWeekday = new Date(month.getFullYear(), month.getMonth(), 1).getDay();
+      const count = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+      for (let index = 0; index < firstWeekday; index += 1) {
+        const blank = document.createElement('span');
+        blank.className = 'blank';
+        blank.setAttribute('aria-hidden', 'true');
+        days.append(blank);
+      }
+      for (let number = 1; number <= count; number += 1) {
+        const date = new Date(month.getFullYear(), month.getMonth(), number);
+        const key = dateKey(date);
+        const blocked = unavailable.has(key);
+        const range = getSelectedRange();
+        const inSelectedRange = !!range && key >= range.from && key <= range.to;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'day';
+        if (inSelectedRange) button.classList.add('selected-range');
+        button.disabled = date < today || date > latest || pending || !calendarLoaded;
+        button.setAttribute('aria-pressed', String(blocked));
+        button.setAttribute('aria-label', `${monthName.format(date)} ${number}, ${blocked ? 'unavailable' : 'available'}${inSelectedRange ? ', selected for update' : ''}`);
+        const dayNumber = document.createElement('span');
+        dayNumber.className = 'day-number';
+        dayNumber.textContent = String(number);
+        const dayState = document.createElement('span');
+        dayState.className = 'day-state';
+        dayState.textContent = calendarLoaded ? (blocked ? 'Unavailable' : 'Available') : 'Loading';
+        button.append(dayNumber, dayState);
+        button.addEventListener('click', () => selectDate(key));
+        days.append(button);
+      }
+    }
+
+    function selectDate(date) {
+      status.classList.remove('error');
+      if (!rangeFrom.value || rangeTo.value) {
+        rangeFrom.value = date;
+        rangeTo.value = '';
+      } else if (date < rangeFrom.value) {
+        rangeFrom.value = date;
+      } else {
+        rangeTo.value = date;
+      }
+      rangeTo.min = rangeFrom.value || minDate;
+      status.textContent = rangeTo.value
+        ? `${rangeFrom.value} to ${rangeTo.value} selected. Choose whether these dates are available or unavailable.`
+        : `${rangeFrom.value} selected. Choose an end date or apply this single date.`;
+      render();
+    }
+
+    async function updateRange(available) {
+      if (pending) return;
+      const selected = getSelectedRange();
+      if (!selected) {
+        status.classList.add('error');
+        status.textContent = 'Select a valid date range of 1–366 dates within the next two years.';
+        return;
+      }
+      const updates = [];
+      const cursor = new Date(`${selected.from}T12:00:00`);
+      const end = new Date(`${selected.to}T12:00:00`);
+      while (cursor <= end) {
+        updates.push({ vehicleId: vehicle.value, date: dateKey(cursor), available });
+        cursor.setDate(cursor.getDate() + 1);
+      }
+      pending = true;
+      status.classList.remove('error');
+      status.textContent = `Saving ${updates.length} date${updates.length === 1 ? '' : 's'}…`;
+      render();
+      try {
+        const response = await fetch('/api/admin/availability', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ expectedRevision: revision, updates }),
+        });
+        if (response.status === 409) {
+          status.textContent = 'Another admin updated availability. Loading their changes…';
+          status.classList.add('error');
+          pending = false;
+          await loadCalendar();
+          return;
+        }
+        if (response.status === 401 || response.status === 403) throw new Error('Administrator sign-in could not be verified. Sign in through Cloudflare Access and try again.');
+        if (!response.ok) {
+          const result = await response.json().catch(() => ({}));
+          throw new Error(result.error || 'Could not save this date.');
+        }
+        const result = await response.json();
+        revision = result.revision;
+        for (const update of updates) {
+          if (available) unavailable.delete(update.date); else unavailable.add(update.date);
+        }
+        status.textContent = `${updates.length} date${updates.length === 1 ? '' : 's'} marked ${available ? 'available' : 'unavailable'}.`;
+        syncStatus.textContent = `Synced · revision ${revision}`;
+        rangeFrom.value = '';
+        rangeTo.value = '';
+        rangeTo.min = minDate;
+      } catch (error) {
+        status.textContent = error.message;
+        status.classList.add('error');
+      } finally {
+        pending = false;
+        render();
+      }
+    }
+
+    rangeFrom.addEventListener('change', () => {
+      rangeFrom.setCustomValidity('');
+      rangeTo.min = rangeFrom.value || minDate;
+      if (rangeTo.value && rangeTo.value < rangeFrom.value) rangeTo.value = '';
+      if (rangeFrom.value) {
+        const selectedMonth = new Date(`${rangeFrom.value}T12:00:00`);
+        month = new Date(selectedMonth.getFullYear(), selectedMonth.getMonth(), 1);
+      }
+      status.textContent = rangeFrom.value ? `${rangeFrom.value} selected. Choose an end date or apply this single date.` : '';
+      status.classList.remove('error');
+      loadCalendar();
+    });
+    rangeTo.addEventListener('change', () => {
+      if (rangeTo.value && rangeTo.value < rangeFrom.value) {
+        rangeTo.setCustomValidity('The end date must be on or after the start date.');
+        rangeTo.reportValidity();
+      } else {
+        rangeTo.setCustomValidity('');
+        status.textContent = `Selected ${rangeFrom.value} to ${rangeTo.value}. Choose whether these dates are available or unavailable.`;
+        status.classList.remove('error');
+      }
+      render();
+    });
+    markUnavailable.addEventListener('click', () => updateRange(false));
+    markAvailable.addEventListener('click', () => updateRange(true));
+    vehicle.addEventListener('change', () => { status.textContent = ''; status.classList.remove('error'); loadCalendar(); });
+    previous.addEventListener('click', () => { month = new Date(month.getFullYear(), month.getMonth() - 1, 1); loadCalendar(); });
+    next.addEventListener('click', () => { month = new Date(month.getFullYear(), month.getMonth() + 1, 1); loadCalendar(); });
+    document.querySelector('#refresh').addEventListener('click', () => loadCalendar(true));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) loadCalendar(); });
+    window.setInterval(() => { if (!document.hidden) loadCalendar(); }, 20000);
+    loadCalendar();
+  </script>
+</body>
+</html>

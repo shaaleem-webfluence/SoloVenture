@@ -1,0 +1,11 @@
+name = "solo-ventures"
+compatibility_date = "2026-12-21"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "solo-ventures-availability"
+# Replace this placeholder with the production database ID before deployment.
+# Local Pages development uses a separate persisted local D1 database.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
